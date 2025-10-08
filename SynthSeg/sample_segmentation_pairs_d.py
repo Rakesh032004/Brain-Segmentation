@@ -1,17 +1,3 @@
-"""
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
-
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 # python imports
 import os
@@ -53,84 +39,7 @@ def sample_segmentation_pairs(image_dir,
                               noise_std=10,
                               gamma_std=.5):
 
-    """
-    This function enables us to obtain segmentations from a segmentation network along with the corresponding ground
-    truths. The segmentations are obtained by taking real images and aggressively augmenting them with spatial and
-    intensity transforms, such that the network commits some mistakes. The sample pairs can then be used to train a
-    denoising network by using the noisy segmentations as inputs and the ground truth as targets.
-
-    # IMPORTANT !!!
-    # Each time we provide a parameter with separate values for each axis (e.g. with a numpy array or a sequence),
-    # these values refer to the RAS axes.
-
-    :param image_dir: path of folder with all images
-    :param labels_dir: path of folder with all ground truth segmentations
-    :param results_dir: path of a directory where the results will be saved
-    :param n_examples: number of pairs to sample
-    :param path_model: path of the trained model to obtain segmentations from
-
-    # --------------------------------------------- Degradation parameters ---------------------------------------------
-    # label maps parameters
-    :param n_neutral_labels: (optional) if the label maps contain some right/left specific labels and if flipping is
-    applied during training, please provide the number of non-sided labels (including the background).
-    This is used to know where the sided labels start in generation_labels. Leave to default (None) if either one of the
-    two conditions is not fulfilled.
-    :param segmentation_labels: (optional) list of the same length as generation_labels to indicate which values to use
-    in the training label maps, i.e. all occurrences of generation_labels[i] in the input label maps will be converted
-    to output_labels[i] in the returned label maps. Examples:
-    Set output_labels[i] to zero if you wish to erase the value generation_labels[i] from the returned label maps.
-    Set output_labels[i]=generation_labels[i] if you wish to keep the value generation_labels[i] in the returned maps.
-    Can be a list or a 1d numpy array, or the path to such an array. Default is output_labels = generation_labels.
-
-    # output-related parameters
-    :param batchsize: (optional) number of images to generate per mini-batch. Default is 1.
-
-    # spatial deformation parameters
-    :param flipping: (optional) whether to introduce right/left random flipping. Default is True.
-    :param scaling_bounds: (optional) if apply_linear_trans is True, the scaling factor for each dimension is
-    sampled from a uniform distribution of predefined bounds. Can either be:
-    1) a number, in which case the scaling factor is independently sampled from the uniform distribution of bounds
-    (1-scaling_bounds, 1+scaling_bounds) for each dimension.
-    2) the path to a numpy array of shape (2, n_dims), in which case the scaling factor in dimension i is sampled from
-    the uniform distribution of bounds (scaling_bounds[0, i], scaling_bounds[1, i]) for the i-th dimension.
-    3) False, in which case scaling is completely turned off.
-    Default is scaling_bounds = 0.2 (case 1)
-    :param rotation_bounds: (optional) same as scaling bounds but for the rotation angle, except that for case 1 the
-    bounds are centred on 0 rather than 1, i.e. (0+rotation_bounds[i], 0-rotation_bounds[i]).
-    Default is rotation_bounds = 15.
-    :param shearing_bounds: (optional) same as scaling bounds. Default is shearing_bounds = 0.012.
-    :param translation_bounds: (optional) same as scaling bounds. Default is translation_bounds = False, but we
-    encourage using it when cropping is deactivated (i.e. when output_shape=None).
-    :param nonlin_std: (optional) Standard deviation of the normal distribution from which we sample the first
-    tensor for synthesising the deformation field. Set to 0 to completely deactivate elastic deformation.
-    :param nonlin_scale: (optional) Ratio between the size of the input label maps and the size of the sampled
-    tensor for synthesising the elastic deformation field.
-
-    # blurring/resampling parameters
-    :param min_res: (optional) resolution of the input pairs of images/segmentations
-    :param max_res_iso: (optional) This enables to control the upper bound of the uniform distribution from which we
-    sample the random resolution U(min_res, max_res_iso), where min_res is the resolution of the input label maps.
-    Must be a number, and default is 4.
-    :param max_res_aniso: This enables to downsample the input volumes to a random LR in only 1 (random) direction. This
-    is done by randomly selecting a direction i in the range [0, n_dims-1], and sampling a value in the corresponding
-    uniform distribution U(min_res[i], max_res_aniso[i]), where min_res is the resolution of the input label maps. Can
-    be a number, a sequence, or a 1d numpy array.
-    :param blur_range: (optional) coef to randomise the blurring kernel
-
-    # bias field parameters
-    :param bias_field_std: (optional) If strictly positive, this triggers the corruption of images with a bias field.
-    The bias field is obtained by sampling a first small tensor from a normal distribution, resizing it to
-    full size, and rescaling it to positive values by taking the voxel-wise exponential. bias_field_std designates the
-    std dev of the normal distribution from which we sample the first tensor.
-    Set to 0 to completely deactivate bias field corruption.
-    :param bias_scale: (optional) If bias_field_std is not False, this designates the ratio between the size of
-    the input label maps and the size of the first sampled tensor for synthesising the bias field.
-
-    # noise parameters
-    :param noise_std: (optional) standard deviation of the white Gaussian noise added at high resolution to the image.
-    :param noise_std_lr: (optional) sta dev of the white Gaussian noise added at low resolution to the image.
-    :param gamma_std: (optional) standard deviation of the gaussian transform to apply at high resolution to the image.
-    """
+""
 
     # prepare data files
     path_images = utils.list_images_in_folder(image_dir)

@@ -1,17 +1,3 @@
-"""
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
-
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 
 # python imports
@@ -242,15 +228,6 @@ def predict(path_images,
             if path_qc_scores[0] is not None:
                 print('QC scores saved in:        ' + path_qc_scores[0])
 
-    if robust:
-        print('\nIf you use the new robust version of SynthSeg in a publication, please cite:')
-        print('Robust machine learning segmentation for large-scale analysis of heterogeneous clinical brain MRI '
-              'datasets')
-        print('B. Billot, M. Collin, S.E. Arnold, S. Das, J.E. Iglesias')
-    else:
-        print('\nIf you use this tool in a publication, please cite:')
-        print('SynthSeg: domain randomisation for segmentation of brain MRI scans of any contrast and resolution')
-        print('B. Billot, D.N. Greve, O. Puonti, A. Thielscher, K. Van Leemput, B. Fischl, A.V. Dalca, J.E. Iglesias')
 
     if len(list_errors) > 0:
         print('\nERROR: some problems occurred for the following inputs (see corresponding errors above):')
@@ -370,7 +347,7 @@ def prepare_output_files(path_images, out_seg, out_posteriors, out_resampled, ou
             return path, recompute_files, unique_file
 
         # use helper on all outputs
-        out_seg, recompute_seg, _ = helper_dir(out_seg, 'path_segmentations', '', 'synthseg')
+        out_seg, recompute_seg, _ = helper_dir(out_seg, 'path_segmentations', '', '')
         out_posteriors, recompute_post, _ = helper_dir(out_posteriors, 'path_posteriors', '', 'posteriors')
         out_resampled, recompute_resampled, _ = helper_dir(out_resampled, 'path_resampled', '', 'resampled')
         out_volumes, recompute_volume, unique_volume_file = helper_dir(out_volumes, 'path_volumes', 'csv', '')
@@ -409,7 +386,7 @@ def prepare_output_files(path_images, out_seg, out_posteriors, out_resampled, ou
             return path, recompute_files, unique_file
 
         # use helper on all outputs
-        out_seg, recompute_seg, _ = helper_im(out_seg, 'path_segmentations', '', 'synthseg')
+        out_seg, recompute_seg, _ = helper_im(out_seg, 'path_segmentations', '', 'segmented')
         out_posteriors, recompute_post, _ = helper_im(out_posteriors, 'path_posteriors', '', 'posteriors')
         out_resampled, recompute_resampled, _ = helper_im(out_resampled, 'path_resampled', '', 'resampled')
         out_volumes, recompute_volume, unique_volume_file = helper_im(out_volumes, 'path_volumes', 'csv', '')

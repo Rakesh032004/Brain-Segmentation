@@ -1,17 +1,3 @@
-"""
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
-
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 
 # python imports
@@ -52,42 +38,6 @@ def validate_training(image_dir,
                       feat_multiplier=2,
                       activation='elu',
                       recompute=False):
-    """This function validates models saved at different epochs of the same training.
-    All models are assumed to be in the same folder.
-    The results of each model are saved in a subfolder in validation_main_dir.
-    :param image_dir: path of the folder with validation images.
-    :param gt_dir: path of the folder with ground truth label maps.
-    These are matched to the validation images by sorting order.
-    :param models_dir: path of the folder with the models to validate.
-    :param validation_main_dir: path of the folder where all the models validation subfolders will be saved.
-    :param labels_segmentation: path of the numpy array containing all the segmentation labels used during training.
-    :param n_neutral_labels: (optional) value of n_neutral_labels used during training. Used only if flip is True.
-    :param evaluation_labels: (optional) label values to validate on. Must be a subset of the segmentation labels.
-    Can be a sequence, a 1d numpy array, or the path to a numpy 1d array. Default is the same as segmentation_label_list
-    :param step_eval: (optional) If step_eval > 1 skips models when validating, by validating on models step_eval apart.
-    :param cropping: (optional) whether to crop the input to smaller size while being run through the network.
-    The result is then given in the original image space. Can be an int, a sequence, or a 1d numpy array.
-    :param target_res: (optional) target resolution at which the network operates (and thus resolution of the output
-    segmentations). This must match the resolution of the training data ! target_res is used to automatically resampled
-    the images with resolutions outside [target_res-0.05, target_res+0.05].
-    Can be a sequence, a 1d numpy array. Set to None to disable the automatic resampling. Default is 1mm.
-    :param flip: (optional) whether to perform test-time augmentation, where the input image is segmented along with
-    a right/left flipped version on it. If set to True (default), be careful because this requires more memory.
-    :param topology_classes: List of classes corresponding to all segmentation labels, in order to group them into
-    classes, for each of which we will operate a smooth version of biggest connected component.
-    Can be a sequence, a 1d numpy array, or the path to a numpy 1d array in the same order as segmentation_label_list.
-    Default is None, where no topological analysis is performed.
-    :param sigma_smoothing: (optional) If not None, the posteriors are smoothed with a gaussian kernel of the specified
-    standard deviation.
-    :param keep_biggest_component: (optional) whether to only keep the biggest component in the predicted segmentation.
-    This is applied independently of topology_classes, and it is applied to the whole segmentation
-    :param n_levels: (optional) number of level for the Unet. Default is 5.
-    :param nb_conv_per_level: (optional) number of convolutional layers per level. Default is 2.
-    :param conv_size: (optional) size of the convolution kernels. Default is 2.
-    :param unet_feat_count: (optional) number of feature maps for the first level. Default is 24.
-    :param feat_multiplier: (optional) multiply the number of feature by this number at each new level. Default is 1.
-    :param activation: (optional) activation function. Can be 'elu', 'relu'.
-    :param recompute: (optional) whether to recompute result files even if they already exist."""
 
     # create result folder
     utils.mkdir(validation_main_dir)
@@ -133,16 +83,7 @@ def validate_training(image_dir,
 def plot_validation_curves(list_validation_dirs, architecture_names=None, eval_indices=None,
                            skip_first_dice_row=True, size_max_circle=100, figsize=(11, 6), y_lim=None, fontsize=18,
                            list_linestyles=None, list_colours=None, plot_legend=False, draw_line=None):
-    """This function plots the validation curves of several networks, based on the results of validate_training().
-    It takes as input a list of validation folders (one for each network), each containing subfolders with dice scores
-    for the corresponding validated epoch.
-    :param list_validation_dirs: list of all the validation folders of the trainings to plot.
-    :param eval_indices: (optional) compute the average Dice on a subset of labels indicated by the specified indices.
-    Can be a 1d numpy array, the path to such an array, or a list of 1d numpy arrays as long as list_validation_dirs.
-    :param skip_first_dice_row: if eval_indices is None, skip the first row of the dice matrices (usually background)
-    :param size_max_circle: (optional) size of the marker for epochs achieving the best validation scores.
-    :param figsize: (optional) size of the figure to draw.
-    :param fontsize: (optional) fontsize used for the graph."""
+   
 
     n_curves = len(list_validation_dirs)
 
@@ -253,12 +194,7 @@ def plot_validation_curves(list_validation_dirs, architecture_names=None, eval_i
 
 def draw_learning_curve(path_tensorboard_files, architecture_names, figsize=(11, 6), fontsize=18,
                         y_lim=None, remove_legend=False):
-    """This function draws the learning curve of several trainings on the same graph.
-    :param path_tensorboard_files: list of tensorboard files corresponding to the models to plot.
-    :param architecture_names: list of the names of the models
-    :param figsize: (optional) size of the figure to draw.
-    :param fontsize: (optional) fontsize used for the graph.
-    """
+   
 
     # reformat inputs
     path_tensorboard_files = utils.reformat_to_list(path_tensorboard_files)

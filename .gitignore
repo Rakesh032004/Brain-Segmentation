@@ -1,33 +1,35 @@
-build
-dist
-SynthSeg.egg-info
-venv
-**/__pycache__/
-.idea
+# --- Python / Virtual Environments ---
+# Ignore the virtual environment folder
+synthseg_38/
+venv/
+.venv/
 
-ext/pynd
-ext/statannot
+# Ignore Python cache files
+__pycache__/
+*.pyc
 
-data/labels_classes_priors/generation_classes_2.0.npy
-data/labels_classes_priors/generation_labels_2.0.npy
+# --- SynthSeg Specific ---
+# Ignore user-uploaded scans and generated outputs
+uploads/
+outputs/
 
-models/synthseg_2.0.h5
-models/synthseg_parc_2.0.h5
-models/synthseg_qc_2.0.h5
-models/synthseg_robust_2.0.h5
+# Ignore any local evaluation reports
+*.csv
 
-scripts/checks
-scripts/commands/SynthSeg_predict_claustrum.py
-scripts/previous_papers
-scripts/*.py
+# --- Node.js / React ---
+# Ignore the massive node_modules folder
+node_modules/
 
-SynthSeg/auc_roc_delong.py
-SynthSeg/boxplots.py
-SynthSeg/brain_generator_*
-SynthSeg/check_*
-SynthSeg/predict_synthseg_*
-SynthSeg/predict_vae.py
-SynthSeg/qc.py
-SynthSeg/training_heart.py
-SynthSeg/training_vae.py
-SynthSeg/validate_vae.py
+# Ignore build artifacts
+build/
+dist/
+
+# Ignore log files and environment variables
+*.log
+.env
+.env.local
+
+# --- IDE / OS Specific ---
+.idea/
+.vscode/
+*.DS_Store

@@ -1,17 +1,3 @@
-"""
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
-
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 
 # python imports
@@ -26,12 +12,7 @@ from ext.lab2im import edit_volumes
 
 
 def fast_dice(x, y, labels):
-    """Fast implementation of Dice scores.
-    :param x: input label map
-    :param y: input label map of the same size as x
-    :param labels: numpy array of labels to evaluate on
-    :return: numpy array with Dice scores in the same order as labels.
-    """
+  
 
     assert x.shape == y.shape, 'both inputs should have same size, had {} and {}'.format(x.shape, y.shape)
 
@@ -61,19 +42,7 @@ def dice(x, y):
 
 
 def surface_distances(x, y, hausdorff_percentile=None, return_coordinate_max_distance=False):
-    """Computes the maximum boundary distance (Hausdorff distance), and the average boundary distance of two masks.
-    :param x: numpy array (boolean or 0/1)
-    :param y: numpy array (boolean or 0/1)
-    :param hausdorff_percentile: (optional) percentile (from 0 to 100) for which to compute the Hausdorff distance.
-    Set this to 100 to compute the real Hausdorff distance (default). Can also be a list, where HD will be computed for
-    the provided values.
-    :param return_coordinate_max_distance: (optional) when set to true, the function will return the coordinates of the
-    voxel with the highest distance (only if hausdorff_percentile=100).
-    :return: max_dist, mean_dist(, coordinate_max_distance)
-    max_dist: scalar with HD computed for the given percentile (or list if hausdorff_percentile was given as a list).
-    mean_dist: scalar with average surface distance
-    coordinate_max_distance: only returned return_coordinate_max_distance is True."""
-
+  
     assert x.shape == y.shape, 'both inputs should have same size, had {} and {}'.format(x.shape, y.shape)
     n_dims = len(x.shape)
 
@@ -151,17 +120,7 @@ def surface_distances(x, y, hausdorff_percentile=None, return_coordinate_max_dis
 
 
 def compute_non_parametric_paired_test(dice_ref, dice_compare, eval_indices=None, alternative='two-sided'):
-    """Compute non-parametric paired t-tests between two sets of Dice scores.
-    :param dice_ref: numpy array with Dice scores, rows represent structures, and columns represent subjects.
-    Taken as reference for one-sided tests.
-    :param dice_compare: numpy array of the same format as dice_ref.
-    :param eval_indices: (optional) list or 1d array indicating the row indices of structures to run the tests for.
-    Default is None, for which p-values are computed for all rows.
-    :param alternative: (optional) The alternative hypothesis to be tested, can be 'two-sided', 'greater', 'less'.
-    :return: 1d numpy array, with p-values for all tests on evaluated structures, as well as an additional test for
-    average scores (last value of the array). The average score is computed only on the evaluation structures.
-    """
-
+ 
     # take all rows if indices not specified
     if eval_indices is None:
         if len(dice_ref.shape) > 1:
@@ -226,38 +185,7 @@ def evaluation(gt_dir,
                use_nearest_label=False,
                recompute=True,
                verbose=True):
-    """This function computes Dice scores, as well as surface distances, between two sets of labels maps in gt_dir
-    (ground truth) and seg_dir (typically predictions). Label maps in both folders are matched by sorting order.
-    The resulting scores are saved at the specified locations.
-    :param gt_dir: path of directory with gt label maps
-    :param seg_dir: path of directory with label maps to compare to gt_dir. Matched to gt label maps by sorting order.
-    :param label_list: list of label values for which to compute evaluation metrics. Can be a sequence, a 1d numpy
-    array, or the path to such array.
-    :param mask_dir: (optional) path of directory with masks of areas to ignore for each evaluated segmentation.
-    Matched to gt label maps by sorting order. Default is None, where nothing is masked.
-    :param compute_score_whole_structure: (optional) whether to also compute the selected scores for the whole segmented
-    structure (i.e. scores are computed for a single structure obtained by regrouping all non-zero values). If True, the
-    resulting scores are added as an extra row to the result matrices. Default is False.
-    :param path_dice: path where the resulting Dice will be writen as numpy array.
-    Default is None, where the array is not saved.
-    :param path_hausdorff: path where the resulting Hausdorff distances will be writen as numpy array (only if
-    compute_distances is True). Default is None, where the array is not saved.
-    :param path_hausdorff_99: same as for path_hausdorff but for the 99th percentile of the boundary distance.
-    :param path_hausdorff_95: same as for path_hausdorff but for the 95th percentile of the boundary distance.
-    :param path_mean_distance: path where the resulting mean distances will be writen as numpy array (only if
-    compute_distances is True). Default is None, where the array is not saved.
-    :param crop_margin_around_gt: (optional) margin by which to crop around the gt volumes, in order to compute the
-    scores more efficiently. If 0, no cropping is performed.
-    :param list_incorrect_labels: (optional) this option enables to replace some label values in the maps in seg_dir by
-    other label values. Can be a list, a 1d numpy array, or the path to such an array.
-    The incorrect labels can then be replaced either by specified values, or by the nearest value (see below).
-    :param list_correct_labels: (optional) list of values to correct the labels specified in list_incorrect_labels.
-    Correct values must have the same order as their corresponding value in list_incorrect_labels.
-    :param use_nearest_label: (optional) whether to correct the incorrect label values with the nearest labels.
-    :param recompute: (optional) whether to recompute the already existing results. Default is True.
-    :param verbose: (optional) whether to print out info about the remaining number of cases.
-    """
-
+    
     # check whether to recompute
     compute_dice = not os.path.isfile(path_dice) if (path_dice is not None) else True
     compute_hausdorff = not os.path.isfile(path_hausdorff) if (path_hausdorff is not None) else False

@@ -1,17 +1,4 @@
-"""
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
 
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 
 # python imports
@@ -29,23 +16,6 @@ from ext.lab2im import edit_volumes
 
 
 def sample_intensity_stats_from_image(image, segmentation, labels_list, classes_list=None, keep_strictly_positive=True):
-    """This function takes an image and corresponding segmentation as inputs. It estimates the mean and std intensity
-    for all specified label values. Labels can share the same statistics by being regrouped into K classes.
-    :param image: image from which to evaluate mean intensity and std deviation.
-    :param segmentation: segmentation of the input image. Must have the same size as image.
-    :param labels_list: list of labels for which to evaluate mean and std intensity.
-    Can be a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    :param classes_list: (optional) enables to regroup structures into classes of similar intensity statistics.
-    Intensities associated to regrouped labels will thus contribute to the same Gaussian during statistics estimation.
-    Can be a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    It should have the same length as labels_list, and contain values between 0 and K-1, where K is the total number of
-    classes. Default is all labels have different classes (K=len(labels_list)).
-    :param keep_strictly_positive: (optional) whether to only keep strictly positive intensity values when
-    computing stats. This doesn't apply to the first label in label_list (or class if class_list is provided), for
-    which we keep positive and zero values, as we consider it to be the background label.
-    :return: a numpy array of size (2, K), the first row being the mean intensity for each structure,
-    and the second being the median absolute deviation (robust estimation of std).
-    """
 
     # reformat labels and classes
     labels_list = np.array(utils.reformat_to_list(labels_list, load_as_numpy=True, dtype='int'))
@@ -87,32 +57,6 @@ def sample_intensity_stats_from_image(image, segmentation, labels_list, classes_
 
 def sample_intensity_stats_from_single_dataset(image_dir, labels_dir, labels_list, classes_list=None, max_channel=3,
                                                rescale=True):
-    """This function aims at estimating the intensity distributions of K different structure types from a set of images.
-    The distribution of each structure type is modelled as a Gaussian, parametrised by a mean and a standard deviation.
-    Because the intensity distribution of structures can vary across images, we additionally use Gaussian priors for the
-    parameters of each Gaussian distribution. Therefore, the intensity distribution of each structure type is described
-    by 4 parameters: a mean/std for the mean intensity, and a mean/std for the std deviation.
-    This function uses a set of images along with corresponding segmentations to estimate the 4*K parameters.
-    Structures can share the same statistics by being regrouped into classes of similar structure types.
-    Images can be multi-modal (n_channels), in which case different statistics are estimated for each modality.
-    :param image_dir: path of directory with images to estimate the intensity distribution
-    :param labels_dir: path of directory with segmentation of input images.
-    They are matched with images by sorting order.
-    :param labels_list: list of labels for which to evaluate mean and std intensity.
-    Can be a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    :param classes_list: (optional) enables to regroup structures into classes of similar intensity statistics.
-    Intensities associated to regrouped labels will thus contribute to the same Gaussian during statistics estimation.
-    Can be a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    It should have the same length as labels_list, and contain values between 0 and K-1, where K is the total number of
-    classes. Default is all labels have different classes (K=len(labels_list)).
-    :param max_channel: (optional) maximum number of channels to consider if the data is multi-spectral. Default is 3.
-    :param rescale: (optional) whether to rescale images between 0 and 255 before intensity estimation
-    :return: 2 numpy arrays of size (2*n_channels, K), one with the evaluated means/std for the mean
-    intensity, and one for the mean/std for the standard deviation.
-    Each block of two rows correspond to a different modality (channel). For each block of two rows, the first row
-    represents the mean, and the second represents the std.
-    """
-
     # list files
     path_images = utils.list_images_in_folder(image_dir)
     path_labels = utils.list_images_in_folder(labels_dir)
@@ -183,36 +127,7 @@ def build_intensity_stats(list_image_dir,
                           estimation_classes=None,
                           max_channel=3,
                           rescale=True):
-    """This function aims at estimating the intensity distributions of K different structure types from a set of images.
-    The distribution of each structure type is modelled as a Gaussian, parametrised by a mean and a standard deviation.
-    Because the intensity distribution of structures can vary across images, we additionally use Gaussian priors for the
-    parameters of each Gaussian distribution. Therefore, the intensity distribution of each structure type is described
-    by 4 parameters: a mean/std for the mean intensity, and a mean/std for the std deviation.
-    This function uses a set of images along with corresponding segmentations to estimate the 4*K parameters.
-    Additionally, it can estimate the 4*K parameters for several image datasets, that we call here n_datasets.
-    This function writes 2 numpy arrays of size (2*n_datasets, K), one with the evaluated means/std for the mean
-    intensities, and one for the mean/std for the standard deviations.
-    In these arrays, each block of two rows refer to a different dataset.
-    Within each block of two rows, the first row represents the mean, and the second represents the std.
-    :param list_image_dir: path of folders with images for intensity distribution estimation.
-    Can be the path of single directory (n_datasets=1), or a list of folders, each being a separate dataset.
-    Images can be multimodal, in which case each modality is treated as a different dataset, i.e. each modality will
-    have a separate block (of size (2, K)) in the result arrays.
-    :param list_labels_dir: path of folders with label maps corresponding to input images.
-    If list_image_dir is a list of several folders, list_labels_dir can either be a list of folders (one for each image
-    folder), or the path to a single folder, which will be used for all datasets.
-    If a dataset has multi-modal images, the same label map is applied to all modalities.
-    :param result_dir: path of directory where estimated priors will be writen.
-    :param estimation_labels: labels to estimate intensity statistics from.
-    Can be a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    :param estimation_classes: (optional) enables to regroup structures into classes of similar intensity statistics.
-    Intensities associated to regrouped labels will thus contribute to the same Gaussian during statistics estimation.
-    Can be a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    It should have the same length as labels_list, and contain values between 0 and K-1, where K is the total number of
-    classes. Default is all labels have different classes (K=len(estimation_labels)).
-    :param max_channel: (optional) maximum number of channels to consider if the data is multi-spectral. Default is 3.
-    :param rescale: (optional) whether to rescale images between 0 and 255 before intensity estimation
-    """
+   
 
     # handle results directories
     utils.mkdir(result_dir)

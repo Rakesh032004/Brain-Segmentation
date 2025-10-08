@@ -1,21 +1,4 @@
-"""
 
-This function trains a regressor network to predict Dice scores between segmentations (typically obtained with an
-automated algorithm), and their ground truth (to which wwe typically do not have access at test time).
-
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
-
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 
 # python imports
@@ -66,72 +49,6 @@ def training(list_paths_input_labels,
              steps_per_epoch=1000,
              checkpoint=None):
 
-    """
-    This function trains a regressor network to predict Dice scores between segmentations (typically obtained with an
-    automated algorithm), and their ground truth (to which we typically do not have access at test time).
-
-    # IMPORTANT !!!
-    # Each time we provide a parameter with separate values for each axis (e.g. with a numpy array or a sequence),
-    # these values refer to the RAS axes.
-
-    :param list_paths_input_labels: list of all the paths of the input label maps. These typically correspond to the
-    outputs given by a segmentation algorithm, for which the network will try to predict quality scores.
-    :param list_paths_target_labels: list of all the paths of the ground truths for the input label maps. These are used
-    to compute Dice scores with their corresponding input label maps, that will serve as target for the regression
-    network. As such, target label maps must have the same label values as the input label maps.
-    :param model_dir: path of a directory where the models will be saved during training.
-    :param labels_list: list of all the label values present in the input/GT label maps.
-
-    #---------------------------------------------- Generation parameters ----------------------------------------------
-    # label maps parameters
-    :param labels_list_to_convert: (optional) instead of regressing Dice scores for all the labels present in the
-    input/GT label maps, one can "regroup" them into "groups". This must be a sequence or a 1d numpy array of the same
-    length as labels_list with the corresponding group. By default (None), regression scores are computed for all labels
-    :param subjects_prob: (optional) relative order of importance (doesn't have to be probabilistic), with which to pick
-    the provided label maps at each minibatch. Can be a sequence, a 1D numpy array, or the path to such an array, and it
-    must be as long as path_label_maps. By default, all label maps are chosen with the same importance.
-
-    # output-related parameters
-    :param batchsize: (optional) number of images to generate per mini-batch. Default is 1.
-    :param output_shape: (optional) desired shape of the output image, obtained by randomly cropping the generated image
-    Can be an integer (same size in all dimensions), a sequence, a 1d numpy array, or the path to a 1d numpy array.
-    Default is None, where no cropping is performed.
-
-    # spatial deformation parameters
-    :param scaling_bounds: (optional) if apply_linear_trans is True, the scaling factor for each dimension is
-    sampled from a uniform distribution of predefined bounds. Can either be:
-    1) a number, in which case the scaling factor is independently sampled from the uniform distribution of bounds
-    (1-scaling_bounds, 1+scaling_bounds) for each dimension.
-    2) the path to a numpy array of shape (2, n_dims), in which case the scaling factor in dimension i is sampled from
-    the uniform distribution of bounds (scaling_bounds[0, i], scaling_bounds[1, i]) for the i-th dimension.
-    3) False, in which case scaling is completely turned off.
-    Default is scaling_bounds = 0.2 (case 1)
-    :param rotation_bounds: (optional) same as scaling bounds but for the rotation angle, except that for case 1 the
-    bounds are centred on 0 rather than 1, i.e. (0+rotation_bounds[i], 0-rotation_bounds[i]).
-    Default is rotation_bounds = 15.
-    :param shearing_bounds: (optional) same as scaling bounds. Default is shearing_bounds = 0.012.
-    :param translation_bounds: (optional) same as scaling bounds. Default is translation_bounds = False, but we
-    encourage using it when cropping is deactivated (i.e. when output_shape=None).
-    :param nonlin_std: (optional) Standard deviation of the normal distribution from which we sample the first
-    tensor for synthesising the deformation field. Set to 0 to completely deactivate elastic deformation.
-    :param nonlin_scale: (optional) Ratio between the size of the input label maps and the size of the sampled
-    tensor for synthesising the elastic deformation field.
-
-    # ------------------------------------------ UNet architecture parameters ------------------------------------------
-    :param n_levels: (optional) number of level for the Unet. Default is 5.
-    :param nb_conv_per_level: (optional) number of convolutional layers per level. Default is 2.
-    :param conv_size: (optional) size of the convolution kernels. Default is 2.
-    :param unet_feat_count: (optional) number of feature for the first layer of the UNet. Default is 24.
-    :param feat_multiplier: (optional) multiply the number of feature by this number at each new level. Default is 2.
-    :param activation: (optional) activation function. Can be 'elu', 'relu'.
-
-    # ----------------------------------------------- Training parameters ----------------------------------------------
-    :param lr: (optional) learning rate for the training. Default is 1e-4
-    :param epochs: (optional) number of training epochs. Default is 300.
-    :param steps_per_epoch: (optional) number of steps per epoch. Default is 10000. Since no online validation is
-    possible, this is equivalent to the frequency at which the models are saved.
-    :param checkpoint: (optional) path of an already saved model to load before starting the training.
-    """
 
     # prepare data files
     labels_list, _ = utils.get_list_labels(label_list=labels_list)

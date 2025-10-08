@@ -1,17 +1,3 @@
-"""
-If you use this code, please cite one of the SynthSeg papers:
-https://github.com/BBillot/SynthSeg/blob/master/bibtex.bib
-
-Copyright 2020 Benjamin Billot
-
-Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in
-compliance with the License. You may obtain a copy of the License at
-https://www.apache.org/licenses/LICENSE-2.0
-Unless required by applicable law or agreed to in writing, software distributed under the License is
-distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-implied. See the License for the specific language governing permissions and limitations under the
-License.
-"""
 
 
 # python imports
@@ -63,72 +49,7 @@ def predict(path_images,
             compute_distances=False,
             recompute=True,
             verbose=True):
-    """
-    This function uses trained models to segment images.
-    It is crucial that the inputs match the architecture parameters of the trained model.
-    :param path_images: path of the images to segment. Can be the path to a directory or the path to a single image.
-    :param path_segmentations: path where segmentations will be writen.
-    Should be a dir, if path_images is a dir, and a file if path_images is a file.
-    :param path_model: path ot the trained model.
-    :param labels_segmentation: List of labels for which to compute Dice scores. It should be the same list as the
-    segmentation_labels used in training.
-    :param n_neutral_labels: (optional) if the label maps contain some right/left specific labels and if test-time
-    flipping is applied (see parameter 'flip'), please provide the number of non-sided labels (including background).
-    It should be the same value as for training. Default is None.
-    :param names_segmentation: (optional) List of names corresponding to the names of the segmentation labels.
-    Only used when path_volumes is provided. Must be of the same size as segmentation_labels. Can be given as a
-    list, a numpy array of strings, or the path to such a numpy array. Default is None.
-    :param path_posteriors: (optional) path where posteriors will be writen.
-    Should be a dir, if path_images is a dir, and a file if path_images is a file.
-    :param path_resampled: (optional) path where images resampled to 1mm isotropic will be writen.
-    We emphasise that images are resampled as soon as the resolution in one of the axes is not in the range [0.9; 1.1].
-    Should be a dir, if path_images is a dir, and a file if path_images is a file. Default is None, where resampled
-    images are not saved.
-    :param path_volumes: (optional) path of a csv file where the soft volumes of all segmented regions will be writen.
-    The rows of the csv file correspond to subjects, and the columns correspond to segmentation labels.
-    The soft volume of a structure corresponds to the sum of its predicted probability map.
-    :param min_pad: (optional) minimum size of the images to process. Can be an int, a sequence or a 1d numpy array.
-    :param cropping: (optional) crop the images to the specified shape before predicting the segmentation maps.
-    Cropping overwrites min_pad if min_pad>cropping. Can be an int, a sequence or a 1d numpy array.
-    :param target_res: (optional) target resolution at which the network operates (and thus resolution of the output
-    segmentations). This must match the resolution of the training data ! target_res is used to automatically resampled
-    the images with resolutions outside [target_res-0.05, target_res+0.05].
-    :param gradients: (optional) whether to replace the image by the magnitude of its gradient as input to the network.
-    Can be a sequence, a 1d numpy array. Set to None to disable the automatic resampling. Default is 1mm.
-    :param flip: (optional) whether to perform test-time augmentation, where the input image is segmented along with
-    a right/left flipped version on it. If set to True (default), be careful because this requires more memory.
-    :param topology_classes: List of classes corresponding to all segmentation labels, in order to group them into
-    classes, for each of which we will operate a smooth version of biggest connected component.
-    Can be a sequence, a 1d numpy array, or the path to a numpy 1d array in the same order as segmentation_labels.
-    Default is None, where no topological analysis is performed.
-    :param sigma_smoothing: (optional) If not None, the posteriors are smoothed with a gaussian kernel of the specified
-    standard deviation.
-    :param keep_biggest_component: (optional) whether to only keep the biggest component in the predicted segmentation.
-    This is applied independently of topology_classes, and it is applied to the whole segmentation
-    :param n_levels: (optional) number of levels for unet. Default is 5.
-    :param nb_conv_per_level: (optional) number of convolution layers per level. Default is 2.
-    :param conv_size: (optional) size of UNet's convolution masks. Default is 3.
-    :param unet_feat_count: (optional) number of features for the first layer of the unet. Default is 24.
-    :param feat_multiplier: (optional) multiplicative factor for the number of feature for each new level. Default is 2.
-    :param activation: (optional) activation function. Can be 'elu', 'relu'.
-    :param gt_folder: (optional) path of the ground truth label maps corresponding to the input images. Should be a dir,
-    if path_images is a dir, or a file if path_images is a file.
-    Providing a gt_folder will trigger a Dice evaluation, where scores will be writen along with the path_segmentations.
-    Specifically, the scores are contained in a numpy array, where labels are in rows, and subjects in columns.
-    :param evaluation_labels: (optional) if gt_folder is True you can evaluate the Dice scores on a subset of the
-    segmentation labels, by providing another label list here. Can be a sequence, a 1d numpy array, or the path to a
-    numpy 1d array. Default is np.unique(segmentation_labels).
-    :param list_incorrect_labels: (optional) this option enables to replace some label values in the obtained
-    segmentations by other label values. Can be a list, a 1d numpy array, or the path to such an array.
-    :param list_correct_labels: (optional) list of values to correct the labels specified in list_incorrect_labels.
-    Correct values must have the same order as their corresponding value in list_incorrect_labels.
-    :param compute_distances: (optional) whether to add Hausdorff and mean surface distance evaluations to the default
-    Dice evaluation. Default is True.
-    :param recompute: (optional) whether to recompute segmentations that were already computed. This also applies to
-    Dice scores, if gt_folder is not None. Default is True.
-    :param verbose: (optional) whether to print out info about the remaining number of cases.
-    """
-
+    # -------------------------------------------------------------------
     # prepare input/output filepaths
     path_images, path_segmentations, path_posteriors, path_resampled, path_volumes, compute, unique_vol_file = \
         prepare_output_files(path_images, path_segmentations, path_posteriors, path_resampled, path_volumes, recompute)
